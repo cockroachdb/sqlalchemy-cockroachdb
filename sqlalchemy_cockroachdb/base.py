@@ -327,11 +327,18 @@ class CockroachDBDialect(PGDialect):
         return result
 
     def get_multi_indexes(self, connection, schema, filter_names, scope, kind, **kw):
-        result = super().get_multi_indexes(connection, schema, filter_names, scope, kind, **kw)
+        result = dict(
+            super().get_multi_indexes(connection, schema, filter_names, scope, kind, **kw)
+        )
         if schema is None:
-            result = dict(result)
             for k in self.multi_entries_to_ignore:
                 result.pop(k, None)
+        for indexes in result.values():
+            for index in indexes:
+                options = index.get("dialect_options", {})
+                if options.get("postgresql_using") == "prefix":
+                    # Reflect the SQL access method instead of the catalog name.
+                    options["postgresql_using"] = "btree"
         return result
 
     def get_pk_constraint(self, conn, table_name, schema=None, **kw):
