@@ -45,7 +45,7 @@ class ComponentReflectionTest(_ComponentReflectionTest):
                         "dialect_options": {
                             "postgresql_include": [],
                             "postgresql_ops": {"data": None},
-                            "postgresql_using": "prefix",
+                            "postgresql_using": "btree",
                         },
                         "duplicates_constraint": "dingalings_data_key",
                         "include_columns": [],
@@ -61,7 +61,7 @@ class ComponentReflectionTest(_ComponentReflectionTest):
                         "dialect_options": {
                             "postgresql_include": [],
                             "postgresql_ops": {"address_id": None, "dingaling_id": None},
-                            "postgresql_using": "prefix",
+                            "postgresql_using": "btree",
                         },
                         "duplicates_constraint": "zz_dingalings_multiple",
                         "include_columns": [],
@@ -76,7 +76,7 @@ class ComponentReflectionTest(_ComponentReflectionTest):
                         "dialect_options": {
                             "postgresql_include": [],
                             "postgresql_ops": {"email_address": None},
-                            "postgresql_using": "prefix",
+                            "postgresql_using": "btree",
                         },
                         "include_columns": [],
                         "name": "ix_email_addresses_email_address",
@@ -91,7 +91,7 @@ class ComponentReflectionTest(_ComponentReflectionTest):
                         "dialect_options": {
                             "postgresql_include": [],
                             "postgresql_ops": {"q": None},
-                            "postgresql_using": "prefix",
+                            "postgresql_using": "btree",
                         },
                         "include_columns": [],
                         "name": "noncol_idx_nopk",
@@ -105,7 +105,7 @@ class ComponentReflectionTest(_ComponentReflectionTest):
                         "dialect_options": {
                             "postgresql_include": [],
                             "postgresql_ops": {"q": None},
-                            "postgresql_using": "prefix",
+                            "postgresql_using": "btree",
                         },
                         "include_columns": [],
                         "name": "noncol_idx_pk",
@@ -123,7 +123,7 @@ class ComponentReflectionTest(_ComponentReflectionTest):
                         "dialect_options": {
                             "postgresql_include": [],
                             "postgresql_ops": {"test1": None, "test2": None, "user_id": None},
-                            "postgresql_using": "prefix",
+                            "postgresql_using": "btree",
                         },
                         "include_columns": [],
                         "name": "users_all_idx",
@@ -135,7 +135,7 @@ class ComponentReflectionTest(_ComponentReflectionTest):
                         "dialect_options": {
                             "postgresql_include": [],
                             "postgresql_ops": {"test1": None, "test2": None},
-                            "postgresql_using": "prefix",
+                            "postgresql_using": "btree",
                         },
                         "duplicates_constraint": "users_t_idx",
                         "include_columns": [],
